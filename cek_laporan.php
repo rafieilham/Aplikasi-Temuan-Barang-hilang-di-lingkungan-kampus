@@ -135,7 +135,7 @@ $appConfig = require __DIR__ . '/api/config.php';
     .footer-custom { background-color: var(--footer-navy); color: #94a3b8; padding: 36px 0 24px; margin-top: auto; }
   </style>
 
-  <script src="config.js?v=3.2"></script>
+  <script src="assets/js/config.js?v=3.2"></script>
   <script src="assets/js/notifications.js?v=3.2"></script>
 </head>
 <body>

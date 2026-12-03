@@ -689,7 +689,7 @@ $appConfig = require __DIR__ . '/api/config.php';
     }
   </style>
   
-  <script src="config.js?v=3.2"></script>
+  <script src="assets/js/config.js?v=3.2"></script>
   <script src="assets/js/notifications.js?v=3.2"></script>
 </head>
 <body>

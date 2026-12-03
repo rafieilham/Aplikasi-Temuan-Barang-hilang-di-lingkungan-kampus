@@ -311,7 +311,7 @@ $appConfig = require __DIR__ . '/api/config.php';
   </style>
 
   <!-- Database Config JS (MySQL) -->
-  <script src="config.js?v=3.1"></script>
+  <script src="assets/js/config.js?v=3.2"></script>
 </head>
 <body>
 

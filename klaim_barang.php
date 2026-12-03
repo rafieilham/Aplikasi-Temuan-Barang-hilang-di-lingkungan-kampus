@@ -205,7 +205,7 @@ $appConfig = require __DIR__ . '/api/config.php';
     .footer-dark { background-color: #0b1329; color: #94a3b8; padding: 60px 0 32px; }
   </style>
   
-  <script src="config.js?v=3.1"></script>
+  <script src="assets/js/config.js?v=3.2"></script>
 </head>
 <body>
 
