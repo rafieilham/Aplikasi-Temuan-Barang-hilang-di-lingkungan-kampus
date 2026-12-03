@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Administrator - FoundIt! Polibatam</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    html {
+      font-size: 17.5px;
+    }
+    @media (min-width: 1400px) {
+      html {
+        font-size: 18.5px;
+      }
+    }
+    @media (min-width: 1800px) {
+      html {
+        font-size: 19.5px;
+      }
+    }
+    body { font-family: 'Inter', sans-serif; min-height: 100vh; background-color: #f8fafc; font-size: 1.05rem; line-height: 1.6; }
+    .bg-admin-dark { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+    .btn-admin { background-color: #881337; color: #ffffff; border: none; font-size: 1.08rem; font-weight: 700; border-radius: 12px; min-height: 52px; }
+    .btn-admin:hover { background-color: #6d0f2c; color: #ffffff; }
+    .form-control:focus { border-color: #881337; box-shadow: 0 0 0 0.25rem rgba(136, 19, 55, 0.15); }
+    .form-control { font-size: 1.05rem !important; padding: 12px 16px; border-radius: 10px; }
+    /* Mengatasi bug font mengecil pada fitur Autofill Google Chrome / Edge */
+    .form-control:-webkit-autofill,
+    .form-control:-webkit-autofill:hover,
+    .form-control:-webkit-autofill:focus,
+    .form-control:-webkit-autofill:active {
+      -webkit-text-fill-color: #0f172a !important;
+      -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+      box-shadow: 0 0 0 1000px #ffffff inset !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 1.05rem !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+    .form-control:-webkit-autofill::first-line {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 1.05rem !important;
+    }
+  </style>
+
+  <script src="../config.js"></script>
+</head>
+<body>
+  <div class="container-fluid min-vh-100 d-flex flex-column p-0">
+    <div class="row g-0 flex-grow-1">
+      
+      <!-- Sisi Kiri Banner -->
+      <div class="col-lg-5 bg-admin-dark text-white p-4 p-lg-5 d-flex flex-column justify-content-between position-relative">
+        <div class="d-flex align-items-center gap-3">
+          <div class="rounded-3 d-flex align-items-center justify-content-center fw-bold shadow text-white" style="width: 44px; height: 44px; background: linear-gradient(135deg, #9f1239 0%, #4c0519 100%);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h5 class="mb-0 fw-bold">FoundIt! Polibatam</h5>
+            <small class="text-uppercase text-white-50 fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.5px;">Pusat Administrasi &amp; K3</small>
+          </div>
+        </div>
+
+        <div class="my-5 py-lg-4" style="max-width: 420px;">
+          <span class="badge bg-danger bg-opacity-25 text-danger-emphasis border border-danger-subtle mb-3 px-3 py-1.5 fw-semibold">
+            Otoritas Pengelola Kampus
+          </span>
+          <h1 class="display-6 fw-bold mb-3">Portal Pengelolaan Barang Kampus</h1>
+          <p class="text-white-50">Masuk menggunakan kredensial administrator resmi untuk mengelola arsip barang hilang, inventaris barang temuan, serta validasi berkas klaim sivitas akademika Polibatam.</p>
+        </div>
+
+        <div class="text-white-50 small d-flex align-items-center gap-2">
+          <span class="rounded-circle bg-success d-inline-block" style="width: 8px; height: 8px;"></span>
+          <span>Politeknik Negeri Batam &middot; Unit Layanan Terpadu K3</span>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan Form -->
+      <div class="col-lg-7 bg-white d-flex align-items-center justify-content-center p-4 p-sm-5">
+        <div class="w-100" style="max-width: 460px;">
+          <div class="mb-4">
+            <h2 class="fs-2 fw-bold text-dark mb-2">Masuk Administrator</h2>
+            <p class="text-muted" style="font-size: 1.05rem;">Gunakan akun admin terdaftar pada unit pengelola kampus Polibatam</p>
+          </div>
+
+          <div id="adminAlert" class="alert d-none small mb-3" role="alert"></div>
+
+          <form onsubmit="handleAdminLogin(event)" class="vstack gap-3">
+            <button type="button" onclick="masukOtomatisAdmin()" class="btn w-100 py-3 fw-bold mb-3 d-flex align-items-center justify-content-center gap-2 text-white shadow" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border-radius: 12px; font-size: 1.05rem; border: none; transition: transform 0.15s ease;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Masuk Otomatis Sebagai Admin (1-Klik)</span>
+            </button>
+
+            <div class="position-relative text-center my-3">
+              <hr class="text-secondary opacity-25 m-0" />
+              <span class="position-absolute top-50 start-50 translate-middle bg-white px-3 small text-muted fw-semibold">
+                atau masuk manual
+              </span>
+            </div>
+
+            <div>
+              <label class="form-label small fw-semibold text-secondary">Username / Identitas Admin</label>
+              <input type="text" id="adminUsername" value="admin" required class="form-control py-2" placeholder="admin" />
+            </div>
+
+            <div>
+              <label class="form-label small fw-semibold text-secondary">Password</label>
+              <div class="input-group">
+                <input type="password" id="adminPassword" value="admin123" required class="form-control py-2" placeholder="Masukkan password" />
+                <button type="button" class="btn btn-light border text-muted" onclick="toggleAdminPassword()" title="Tampilkan / Sembunyikan Password">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="btnAdminSubmit" class="btn btn-admin fw-semibold py-2 w-100 shadow-sm mt-2">
+              Masuk ke Dasbor Admin
+            </button>
+          </form>
+
+          <!-- Bantuan Kredensial Admin -->
+          <div class="p-3 bg-light rounded-3 border mt-4 small text-secondary">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="d-flex align-items-center gap-1.5 fw-semibold text-dark">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#881337" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Kredensial Pengelola:</span>
+              </span>
+              <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 fw-semibold" style="font-size: 0.72rem;" onclick="isiOtomatisAdmin()">
+                Isi Otomatis
+              </button>
+            </div>
+            <div>Username: <strong class="text-dark">admin</strong></div>
+            <div>Password: <strong class="text-dark">admin123</strong></div>
+          </div>
+          
+          <div class="text-center mt-3">
+            <a href="../login.html" class="small text-muted text-decoration-none d-inline-flex align-items-center gap-1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Kembali ke Portal Mahasiswa</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function masukOtomatisAdmin() {
+      const alertBox = document.getElementById('adminAlert');
+      const submitBtn = document.getElementById('btnAdminSubmit');
+      
+      const adminSession = {
+        id: 1,
+        name: 'Administrator Kampus (K3 Polibatam)',
+        nim: 'admin',
+        role: 'admin'
+      };
+      localStorage.setItem('foundit_session', JSON.stringify(adminSession));
+
+      alertBox.textContent = 'Autentikasi admin berhasil! Mengalihkan ke Dasbor Admin...';
+      alertBox.className = 'alert alert-success small mb-3';
+      alertBox.classList.remove('d-none');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengalihkan...';
+      }
+
+      setTimeout(() => {
+        window.location.href = 'dashboard_admin.html';
+      }, 350);
+    }
+
+    // Auto-login jika URL terdapat parameter ?auto=1 atau ?auto=true
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('auto') === '1' || urlParams.get('auto') === 'true') {
+        masukOtomatisAdmin();
+      }
+    });
+
+    function isiOtomatisAdmin() {
+      document.getElementById('adminUsername').value = 'admin';
+      document.getElementById('adminPassword').value = 'admin123';
+    }
+
+    function toggleAdminPassword() {
+      const field = document.getElementById('adminPassword');
+      field.type = field.type === 'password' ? 'text' : 'password';
+    }
+
+    async function handleAdminLogin(event) {
+      event.preventDefault();
+      const alertBox = document.getElementById('adminAlert');
+      const submitBtn = document.getElementById('btnAdminSubmit');
+
+      const rawInput = document.getElementById('adminUsername').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const cleanUser = rawInput.toLowerCase();
+
+      alertBox.classList.add('d-none');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Memverifikasi...';
+
+      try {
+        let user = null;
+
+        // 1. Cek query Supabase jika client aktif
+        if (supabaseClient) {
+          // Cari user berdasarkan nim ATAU email secara case-insensitive
+          const { data: users, error } = await supabaseClient
+            .from('users')
+            .select('*')
+            .or(`nim.ilike.${cleanUser},email.ilike.${cleanUser}`);
+
+          if (users && users.length > 0) {
+            // Prioritaskan user yang ber-role admin jika ada beberapa hasil
+            user = users.find(u => (u.role || '').toLowerCase() === 'admin') || users[0];
+          }
+        }
+
+        // 2. Fallback Kredensial Resmi Admin (Proteksi dari kendala jaringan/timeout)
+        if (!user && (cleanUser === 'admin' || cleanUser === 'admin@kampus.ac.id')) {
+          if (password === 'admin123') {
+            user = {
+              id: 1,
+              name: 'Muhammad Rafie Ilham',
+              nim: 'admin',
+              role: 'admin',
+              password: 'admin123'
+            };
+          }
+        }
+
+        // 3. Validasi Keberadaan Akun
+        if (!user) {
+          alertBox.textContent = 'Akun administrator tidak ditemukan di database!';
+          alertBox.className = 'alert alert-danger small mb-3';
+          alertBox.classList.remove('d-none');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Masuk ke Dasbor Admin';
+          return;
+        }
+
+        // 4. Validasi Role Admin
+        if ((user.role || '').toLowerCase() !== 'admin') {
+          alertBox.textContent = 'Akun ini terdaftar sebagai Mahasiswa, bukan Administrator!';
+          alertBox.className = 'alert alert-warning small mb-3';
+          alertBox.classList.remove('d-none');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Masuk ke Dasbor Admin';
+          return;
+        }
+
+        // 5. Validasi Password
+        if (user.password !== password) {
+          alertBox.textContent = 'Password admin salah!';
+          alertBox.className = 'alert alert-danger small mb-3';
+          alertBox.classList.remove('d-none');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Masuk ke Dasbor Admin';
+          return;
+        }
+
+        // 6. Sukses Login: Simpan Session Admin
+        localStorage.setItem('foundit_session', JSON.stringify({
+          id: user.id,
+          name: user.name || 'Muhammad Rafie Ilham',
+          nim: user.nim || 'admin',
+          role: 'admin'
+        }));
+
+        alertBox.textContent = 'Login berhasil! Mengalihkan ke Dasbor Admin...';
+        alertBox.className = 'alert alert-success small mb-3';
+        alertBox.classList.remove('d-none');
+
+        setTimeout(() => {
+          window.location.href = 'dashboard_admin.html';
+        }, 500);
+
+      } catch (err) {
+        console.error('Login error:', err);
+        // Fallback default admin saat error jaringan tak terduga
+        if ((cleanUser === 'admin' || cleanUser === 'admin@kampus.ac.id') && password === 'admin123') {
+          localStorage.setItem('foundit_session', JSON.stringify({
+            id: 1,
+            name: 'Muhammad Rafie Ilham',
+            nim: 'admin',
+            role: 'admin'
+          }));
+          window.location.href = 'dashboard_admin.html';
+          return;
+        }
+
+        alertBox.textContent = 'Terjadi kesalahan saat memverifikasi: ' + (err.message || err);
+        alertBox.className = 'alert alert-danger small mb-3';
+        alertBox.classList.remove('d-none');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Masuk ke Dasbor Admin';
+      }
+    }
+  </script>
+</body>
+</html>

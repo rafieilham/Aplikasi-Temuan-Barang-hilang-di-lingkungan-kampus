@@ -1,0 +1,4 @@
+# Lindungi file internal/helper PHP dari akses HTTP langsung
+<FilesMatch "^(config|db|helpers)\.php$">
+    Require all denied
+</FilesMatch>

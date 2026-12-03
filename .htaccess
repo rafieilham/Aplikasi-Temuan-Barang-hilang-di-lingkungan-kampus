@@ -1,0 +1,10 @@
+# Keamanan Apache Laragon - FoundIt! Polibatam
+Options -Indexes
+
+# Blokir akses HTTP langsung ke file konfigurasi, git, dan SQL dump
+<FilesMatch "^(\.env(\..*)?|\.gitignore|\.htaccess|database_setup\.sql)$">
+    Require all denied
+</FilesMatch>
+
+# Blokir akses ke folder .git jika ada
+RedirectMatch 403 ^/\.git(/.*)?$
